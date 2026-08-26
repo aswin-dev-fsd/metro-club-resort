@@ -211,9 +211,9 @@ interface Room {
 | Room | Size | Max Guests | Price/Night |
 |---|---|---|---|
 | Standard Room | 200 sq.ft. | 2 Adults | ₹2,499 |
-| Deluxe Double Room | 350 sq.ft. | 2 Adults | ₹3,999 |
-| Double Room with Balcony | 450 sq.ft. | 2 Adults | ₹5,499 |
-| Suite with Pool View | 600 sq.ft. | 4 Adults | ₹6,999 |
+| Deluxe Room | 350 sq.ft. | 2 Adults | ₹4,499 |
+| Deluxe Room with Balcony | 450 sq.ft. | 2 Adults | ₹5,499 |
+| Master Room with Pool View | 600 sq.ft. | 4 Adults | ₹6,999 |
 
 ---
 
@@ -401,7 +401,7 @@ All pages are **100% statically pre-rendered at build time** (SSG). There is no 
 **Type:** SSG with `generateStaticParams()`  
 **Pre-rendered Slugs:**
 ```typescript
-['standard-room', 'deluxe-double-room', 'double-room-balcony', 'suite-pool-view']
+['standard-room', 'deluxe-room', 'deluxe-room-balcony', 'master-room-pool-view']
 ```
 
 **Sections:**
@@ -484,10 +484,13 @@ Search engines (Google) read this to power **Rich Snippets** in search results (
 
 ### Sitemap
 
-`/sitemap.xml` lists all 15 routes with priorities and change frequencies:
-- Home: priority 1.0
-- Rooms listing + 4 room detail pages: priority 0.9
-- About, Amenities, Gallery, Contact: priority 0.8
+`/sitemap.xml` lists all 42 pre-rendered routes with priorities and change frequencies:
+- Home: priority 1.0 (weekly)
+- Rooms listing + 4 room detail pages: priority 0.9 / 0.85 (weekly)
+- Core static pages (About, Amenities, Gallery, Contact, Banquet Hall, Lawn, Corporate, Day Out, Attractions, celebrations list): priority 0.8 (monthly)
+- 16 dynamic celebration sub-routes: priority 0.8 (monthly)
+- FAQs, Testimonials: priority 0.7 (monthly)
+- Weather: priority 0.6 (monthly)
 
 ---
 
@@ -734,23 +737,38 @@ Add them in **Vercel → Project → Settings → Environment Variables**.
 ```
 Route (app)
 ┌ ○ /                         Home page
+├ ○ /_not-found               404 page
 ├ ○ /about                    About page
 ├ ○ /amenities                Amenities page
+├ ○ /banquet-hall             AC Banquet Hall page
+├ ○ /celebrations             Celebrations list page
+├   /celebrations/[slug]      SSG celebrations venues details
+│ ├ ● /celebrations/birthday
+│ ├ ● /celebrations/anniversary
+│ ├ ● /celebrations/engagement
+│ └ ● [+13 more paths]
 ├ ○ /contact                  Contact & FAQ page
+├ ○ /corporate                Corporate team outings page
+├ ○ /day-out-packages         Day out packages page
+├ ○ /faqs                     FAQs page
 ├ ○ /gallery                  Photo gallery (filtered)
-├ ○ /rooms                    Rooms listing
-├ ● /rooms/standard-room      SSG room detail
-├ ● /rooms/deluxe-double-room SSG room detail
-├ ● /rooms/double-room-balcony SSG room detail
-├ ● /rooms/suite-pool-view    SSG room detail
-├ ○ /sitemap.xml              Search engine sitemap
+├ ○ /nearby-attractions       Nearby attractions page
+├ ○ /outdoor-lawn             Outdoor lawns page
 ├ ○ /robots.txt               Crawling rules
-└ ○ /_not-found               404 page
+├ ○ /rooms                    Rooms listing
+├   /rooms/[slug]             SSG room details
+│ ├ ● /rooms/standard-room
+│ ├ ● /rooms/deluxe-room
+│ ├ ● /rooms/deluxe-room-balcony
+│ └ ● /rooms/master-room-pool-view
+├ ○ /sitemap.xml              Search engine sitemap
+├ ○ /testimonials             Guest reviews page
+└ ○ /weather                  Weather forecast page
 
 ○ = Static (pre-rendered HTML)
 ● = SSG (generateStaticParams)
 
-Total: 15 pages | 0 errors | 0 TypeScript warnings
+Total: 42 pages | 0 errors | 0 TypeScript warnings
 ```
 
 ---
