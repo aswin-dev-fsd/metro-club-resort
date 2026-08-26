@@ -16,7 +16,7 @@ export const resortInfo = {
   },
   
   stats: [
-    { value: "3", label: "Luxury Room Types", suffix: "+" },
+    { value: "4", label: "Luxury Room Types", suffix: "" },
     { value: "1.5k", label: "Happy Guests", suffix: "+" },
     { value: "365", label: "Five-Star Ratings", suffix: "" },
     { value: "1k", label: "Served Breakfasts", suffix: "+" },
