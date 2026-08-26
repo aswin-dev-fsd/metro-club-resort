@@ -141,7 +141,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Candles under open sky",
     "From first birthdays on the lawn to milestone nights in the banquet hall, we build the whole day around the person being celebrated - decor, cake table, games, pool time and a buffet everyone remembers.",
     ["Themed decor & cake table", "Pool & rain dance access", "Kids play area", "Custom buffet menus", "Photography support"],
-    IMAGES.lawn
+    "/images/celebrations/birthday.webp"
   ),
   createCelebration(
     "anniversary",
@@ -149,7 +149,7 @@ export const CELEBRATIONS: Celebration[] = [
     "A quieter kind of luxury",
     "Mark the years with a candlelit dinner in the garden, a private cabana by the pool, or a full family gathering in the hall. Intimate or grand - both feel effortless here.",
     ["Candlelit garden dinner", "Floral & fairy-light decor", "Private dining setups", "Couple stay add-on", "Cake & toast service"],
-    IMAGES.restaurant
+    "/images/celebrations/anniversary.webp"
   ),
   createCelebration(
     "engagement",
@@ -157,7 +157,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Where two families meet",
     "An elegant stage, warm lighting and space for both families to move, mingle and eat well. Our team manages the run of show so the families can simply be present.",
     ["Stage & backdrop decor", "Seating for 100-500", "Traditional & modern menus", "Music and sound", "Guest accommodation"],
-    IMAGES.banquet
+    "/images/celebrations/engagement.webp"
   ),
   createCelebration(
     "reception",
@@ -165,7 +165,7 @@ export const CELEBRATIONS: Celebration[] = [
     "The night everyone remembers",
     "A grand banquet hall and a lantern-lit lawn, either of which can hold the reception of your life. Full decor, catering, lighting and hospitality handled end to end.",
     ["Banquet hall or open lawn", "Grand stage & lighting", "Multi-cuisine live counters", "Valet & bus parking", "Bridal suite & guest rooms"],
-    IMAGES.banquet
+    "/images/packages/grand-reception-lawn.webp"
   ),
   createCelebration(
     "haldi",
@@ -173,7 +173,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Marigold, laughter, morning sun",
     "Our open lawn is made for haldi - daylight, greenery, water access and easy clean-up, so nobody has to hold back.",
     ["Open-air lawn setup", "Marigold & floral decor", "Traditional breakfast spread", "Rain dance & pool nearby", "Change rooms on site"],
-    IMAGES.lawn
+    "/images/celebrations/haldi.webp"
   ),
   createCelebration(
     "mehendi",
@@ -181,7 +181,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Slow afternoons, henna and song",
     "Shaded garden seating, low lounges and a relaxed buffet - a mehendi that feels like a long, beautiful afternoon with the people you love.",
     ["Garden lounge seating", "Colourful canopy decor", "Live music setup", "Snack & chaat counters", "Mehendi artist coordination"],
-    IMAGES.lawn
+    "/images/celebrations/mehendi.webp"
   ),
   createCelebration(
     "sangeet",
@@ -189,7 +189,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Dance floor under the stars",
     "Full sound, stage lighting and an open floor - indoors in the banquet hall or outdoors on the lawn, with dinner served the moment the last performance ends.",
     ["Stage, sound & lighting", "Open dance floor", "Late-night dinner service", "Rehearsal space", "On-site guest rooms"],
-    IMAGES.banquet
+    "/images/celebrations/sangeet.webp"
   ),
   createCelebration(
     "baby-shower",
@@ -197,7 +197,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Gentle, green and joyful",
     "Soft pastel decor in the garden or hall, comfortable seating for elders, and a menu built around the mother-to-be.",
     ["Pastel floral decor", "Comfortable elder seating", "Traditional menu options", "Photo corner setup", "Half-day or full-day slots"],
-    IMAGES.restaurant
+    "/images/celebrations/baby-shower.webp"
   ),
   createCelebration(
     "puberty-ceremony",
@@ -205,7 +205,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Tradition, held with care",
     "A respectful, well-organised manjal neerattu vizha with traditional decor, priest coordination, family seating and a full South Indian feast.",
     ["Traditional stage decor", "Ritual & priest coordination", "Banana-leaf feast", "Large family seating", "Photography & videography"],
-    IMAGES.banquet
+    "/images/celebrations/puberty-ceremony.webp"
   ),
   createCelebration(
     "naming-ceremony",
@@ -213,7 +213,7 @@ export const CELEBRATIONS: Celebration[] = [
     "The first celebration",
     "An intimate morning function with cradle decor, a warm traditional menu and space for the whole extended family.",
     ["Cradle & stage decor", "Morning ritual timings", "Traditional breakfast & lunch", "Kids play area", "Ample parking"],
-    IMAGES.lawn
+    "/images/celebrations/naming-ceremony.webp"
   ),
   createCelebration(
     "family-reunion",
@@ -221,7 +221,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Everyone, in one place, finally",
     "Rooms for the outstation cousins, a pool for the children, a turf for the uncles and a campfire to end the night. A full day that keeps every generation busy.",
     ["Group accommodation", "Pool & rain dance", "Turf and outdoor games", "Campfire evening", "All-day buffet dining"],
-    IMAGES.campfire
+    "/images/celebrations/family-reunion.webp"
   ),
   createCelebration(
     "private-pool-party",
@@ -229,7 +229,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Water, music, golden hour",
     "Exclusive pool access with music, rain dance, poolside seating and a grill menu - the easiest way to make a weekend unforgettable.",
     ["Exclusive pool access", "Rain dance with DJ", "Poolside lounge seating", "BBQ & grill counters", "Lifeguard on duty"],
-    IMAGES.pool
+    "/images/celebrations/private-pool-party.webp"
   ),
   createCelebration(
     "corporate-celebration",
@@ -237,7 +237,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Annual days and award nights",
     "Award nights, annual days and product launches with stage, AV, branding space, dinner and after-party - organised with professional event support.",
     ["Stage, AV & branding", "Award night setup", "Team dinner counters", "Photography", "Bus parking"],
-    IMAGES.banquet
+    "/images/celebrations/corporate-celebration.webp"
   ),
   createCelebration(
     "retirement-function",
@@ -245,7 +245,7 @@ export const CELEBRATIONS: Celebration[] = [
     "A career, honoured properly",
     "A dignified felicitation setup with stage, seating, AV for tributes and a warm sit-down meal for colleagues and family.",
     ["Felicitation stage", "AV for tribute videos", "Comfortable seating", "Sit-down or buffet dining", "Memento & photo corner"],
-    IMAGES.restaurant
+    "/images/celebrations/retirement-function.webp"
   ),
   createCelebration(
     "school-reunion",
@@ -253,7 +253,7 @@ export const CELEBRATIONS: Celebration[] = [
     "Back to being fifteen",
     "Turf matches, pool time, indoor games and a long lunch - a full day that gives the batch something new to talk about.",
     ["Cricket turf & games", "Pool & rain dance", "Group lunch buffet", "Photo & memory wall", "Evening campfire"],
-    IMAGES.turf
+    "/images/celebrations/school-reunion.webp"
   ),
   createCelebration(
     "college-reunion",
@@ -261,6 +261,6 @@ export const CELEBRATIONS: Celebration[] = [
     "The batch, back together",
     "A day-out format built for large groups - activities, music, food and space to simply sit and catch up until the sun goes down.",
     ["Large group day-out", "Music & DJ setup", "Turf, pool & rain dance", "Buffet lunch & hi-tea", "Optional overnight stay"],
-    IMAGES.campfire
+    "/images/celebrations/college-reunion.webp"
   ),
 ];

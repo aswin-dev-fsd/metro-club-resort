@@ -246,9 +246,9 @@ Single source of truth for all resort metadata:
 resortInfo = {
   name: "Metro Club Resort",
   fullAddress: "1/47 Puliyamarathupalayam, Varapatti, Sultanpet, Coimbatore – 641658",
-  phoneDisplay: "+91 90430 01799",
-  phoneRaw: "+919043001799",
-  whatsappNumber: "919043001799",
+  phoneDisplay: "+91 90430 01599",
+  phoneRaw: "+919043001599",
+  whatsappNumber: "919043001599",
   checkInTime: "12:00 PM",
   checkOutTime: "11:00 AM",
   geo: { latitude: 10.9167, longitude: 77.1500 },
@@ -496,8 +496,8 @@ Search engines (Google) read this to power **Rich Snippets** in search results (
 ### The Core Utility — `src/lib/whatsapp.ts`
 
 ```typescript
-export const WHATSAPP_NUMBER = "919043001799";
-export const DISPLAY_PHONE = "+91 90430 01799";
+export const WHATSAPP_NUMBER = "919043001599";
+export const DISPLAY_PHONE = "+91 90430 01599";
 
 export function createWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -519,7 +519,7 @@ export function createWhatsAppUrl(message: string): string {
 | Footer | Generic enquiry |
 
 ### Direct Phone Link
-All phone number displays use `<a href="tel:+919043001799">` to trigger native phone dialer on mobile.
+All phone number displays use `<a href="tel:+919043001599">` to trigger native phone dialer on mobile.
 
 ### Google Maps
 All location CTAs link to `https://maps.google.com/?q=Metro+Club+Resort+Sultanpet+Coimbatore` which opens in Google Maps app on mobile or Google Maps website on desktop.
