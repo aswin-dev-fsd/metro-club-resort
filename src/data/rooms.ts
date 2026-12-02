@@ -117,9 +117,9 @@ export const roomsData: Room[] = [
     maxOccupancy: "4 Adults",
     pricePerNight: 6999,
     bedType: "2 King Size Beds / Separate Living Lounge",
-    image: "/images/resort/hero-pool-party.webp",
+    image: "/images/rooms/master/master-room-primary.webp",
     gallery: [
-      "/images/resort/hero-pool-party.webp",
+      "/images/rooms/master/master-room-primary.webp",
       "/images/resort/resort-pool-building.webp",
       "/images/resort/resort-aerial-pool.webp",
     ],

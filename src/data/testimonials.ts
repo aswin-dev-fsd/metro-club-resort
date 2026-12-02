@@ -20,6 +20,8 @@ export type Testimonial = {
   name: string;
   source: "Google" | "Booking.com";
   text: string;
+  /** Shorter version for the rotating slider; the full `text` is shown in the review cards. */
+  excerpt?: string;
 };
 
 // Reviews supplied by the client in "Website modifications.docx" (December 2026), in the client's order.
@@ -38,6 +40,8 @@ export const testimonialsData: Testimonial[] = [
     name: "Dinesh Raja",
     source: "Google",
     text: "The resort is relatively new and well-maintained, with premium-quality furniture and a spacious layout. The property includes a turf, swimming pool, kids’ play area, indoor games, restaurant, rain dance area, and bonfire area, all of which are kept in good condition. The staff were very supportive, courteous, and attentive throughout the stay. The food was of good quality and tasted excellent. Overall, the resort offers a peaceful and calm atmosphere, making it a great option for families looking for a short getaway.",
+    excerpt:
+      "The resort is relatively new and well-maintained, with premium-quality furniture and a spacious layout. … The staff were very supportive, courteous, and attentive throughout the stay.",
   },
   {
     name: "Mohammed Riyaz",

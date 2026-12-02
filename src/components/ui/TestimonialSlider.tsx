@@ -27,12 +27,22 @@ export function TestimonialSlider() {
       <div className="bg-[#FCFBFA] border border-[#E8E3D9] rounded-3xl p-8 sm:p-12 md:p-16 shadow-sm">
         <Quote className="h-8 w-8 text-[#D48C00] opacity-80" />
         
-        <blockquote
-          key={t.name}
-          className="mt-6 text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#1B4332] leading-snug animate-fade-in"
-        >
-          “{t.text}”
-        </blockquote>
+        {/* All quotes share one grid cell, so the card keeps the height of the longest
+            quote and the page below doesn't jump as the slides rotate. */}
+        <div className="mt-6 grid">
+          {testimonialsData.map((item, idx) => (
+            <blockquote
+              key={item.name}
+              aria-hidden={idx !== i}
+              className={cn(
+                "[grid-area:1/1] text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#1B4332] leading-snug transition-opacity duration-500",
+                idx === i ? "opacity-100" : "invisible opacity-0"
+              )}
+            >
+              “{item.excerpt ?? item.text}”
+            </blockquote>
+          ))}
+        </div>
         
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#E8E3D9]/60">
           <div className="min-w-0">

@@ -3,8 +3,8 @@
 > **Project:** Full-stack resort website redesign & rebuild  
 > **Client:** Metro Club Resort, Sultanpet, Coimbatore, Tamil Nadu  
 > **Tech Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS v4  
-> **Status:** Build verified · 40/40 static pages · Zero errors  
-> **Last Updated:** August 2026
+> **Status:** Build verified · 42/42 static pages · Zero errors  
+> **Last Updated:** December 2026 (see [Change Log](#16-change-log))
 
 ---
 
@@ -15,16 +15,17 @@
 3. [Project Directory Structure](#3-project-directory-structure)
 4. [Brand Identity & Design System](#4-brand-identity--design-system)
 5. [Data Layer](#5-data-layer)
-6. [Media & Image Optimization Pipeline](#6-media--image-optimization-pipeline)
-7. [Component Library](#7-component-library)
-8. [Page Architecture (40 Routes)](#8-page-architecture-40-routes)
-9. [SEO & Structured Data](#9-seo--structured-data)
-10. [WhatsApp CRO Integration](#10-whatsapp-cro-integration)
-11. [Responsive Design Strategy](#11-responsive-design-strategy)
-12. [Configuration Files](#12-configuration-files)
-13. [Workspace Rules & Coding Standards](#13-workspace-rules--coding-standards)
-14. [GitHub & Vercel Deployment Guides](#14-github--vercel-deployment-guides)
+6. [Component Library](#6-component-library)
+7. [Page Architecture](#7-page-architecture)
+8. [SEO & Structured Data](#8-seo--structured-data)
+9. [WhatsApp CRO Integration](#9-whatsapp-cro-integration)
+10. [Responsive Design Strategy](#10-responsive-design-strategy)
+11. [Configuration Files](#11-configuration-files)
+12. [Workspace Rules & Coding Standards](#12-workspace-rules--coding-standards)
+13. [GitHub Deployment Guide](#13-github-deployment-guide)
+14. [Vercel Deployment Guide](#14-vercel-deployment-guide)
 15. [Future Roadmap & Planned Improvements](#15-future-roadmap--planned-improvements)
+16. [Change Log](#16-change-log)
 
 ---
 
@@ -32,7 +33,7 @@
 
 ### What Was Built
 
-Metro Club Resort's website was fully redesigned and rebuilt from scratch as a high-performance, SEO-optimised, conversion-focused Next.js web application. The platform spans 40 static pre-rendered routes covering accommodations, event venues, day-out packages, 16 individual celebration formats, and direct WhatsApp reservation flows.
+Metro Club Resort's website was fully redesigned and rebuilt from scratch as a high-performance, SEO-optimised, conversion-focused Next.js web application. The platform spans 42 static pre-rendered routes covering accommodations, event venues, day-out packages, 16 individual celebration formats, and direct WhatsApp reservation flows.
 
 ### Business Goals Achieved
 
@@ -43,11 +44,17 @@ Metro Club Resort's website was fully redesigned and rebuilt from scratch as a h
 | Mobile-first guest experience | Responsive layouts, touch menus, native tel: links |
 | SEO-ready from day 1 | JSON-LD schema, sitemap.xml indexing 40 URLs, robots.txt, Open Graph |
 | Brand consistency | PDF-compliant color ratios, typography, spacing enforced |
-| Self-contained media assets | 28 local WebP assets (5.7 MB total, 99.2% compression from 720 MB raw DSLR sources) |
+| Self-contained media assets | 80 local images (~14 MB, mostly WebP) and 4 compressed videos (~33 MB) — nothing is loaded from another website |
 | Zero vendor lock-in | Standard Next.js — deployable anywhere (Vercel, AWS, Hostinger, cPanel) |
 
 ### Media Architecture & Local Asset Hosting
-The website utilizes a local WebP asset pipeline located in `public/images/`. Raw DSLR photography (61-Megapixel exports) was compressed and converted to responsive WebP format using `sharp` (quality 82, auto-orientation, max width 1920px). A repeatable processing script `scripts/process-images.js` is provided in the repository.
+Every image lives in `public/images/` and every video in `public/videos/`. Raw DSLR photography (61-Megapixel exports) is compressed and converted to WebP with `sharp` (quality 80–82, auto-orientation, longest side max 1920px).
+
+**Rule: never hotlink images from another website.** Until December 2026 several images were loaded from the old WordPress site (`metroclubresort.in/wp-content/...`). When the domain moved to this Vercel site those URLs returned 403 and the hero, amenities, gallery and celebration photos went blank in production. All images are now local, and `next.config.ts` allows no remote image hosts, so a hotlinked image fails the build instead of breaking the live site.
+
+**Processing scripts** (`scripts/process-images.js`, `scripts/process-occasions.js`, `scripts/process-dec-2026-update.js`) read the client's raw photos from `temp/` and write WebP files into `public/images/`. Both `scripts/` and `temp/` are gitignored, so the scripts and source photos exist only on the developer machine; the generated files in `public/` are what is committed and deployed.
+
+**Videos** are compressed with FFmpeg to 720p H.264 (CRF 27, AAC 96k, `+faststart`) with a JPEG poster frame, and load only when the visitor presses play (`preload="none"`).
 
 ---
 
@@ -85,13 +92,23 @@ d:\Aswin\Projects\Metro_Club_Resort\
 │   └── PROJECT_DOCUMENTATION.md      # Architecture, specs & deployment
 │
 ├── public/                           # Static assets served at root URL
-│   └── images/                       # Self-contained WebP image library
-│       ├── amenities/                # Conference, Lawn, Restaurant, Games
-│       ├── packages/                 # Corporate, Friends, College, Lawns
-│       └── rooms/                    # Deluxe, Balcony, Standard
+│   ├── images/                       # Self-contained image library (no remote images)
+│   │   ├── amenities/                # Campfire, turf, rain dance, horse cart, kids area, restaurant, halls, lawn, games
+│   │   ├── celebrations/             # One cover per celebration + gallery/ (shared 5-photo set)
+│   │   ├── gallery/                  # Gallery-only photos (December 2026 client update)
+│   │   ├── logo/                     # Official logos & favicons
+│   │   ├── og/                       # 1200x630 social share image
+│   │   ├── packages/                 # Corporate, friends, college, lawns
+│   │   ├── resort/                   # Hero, aerial and pool-building shots
+│   │   └── rooms/                    # Standard, Deluxe, Deluxe Balcony, Master
+│   └── videos/                       # Compressed MP4 videos + poster JPEGs
 │
-├── scripts/
-│   └── process-images.js             # Batch image optimization script
+├── scripts/                          # (gitignored) image processing scripts
+│   ├── process-images.js             # August 2026 room/amenity/package photos
+│   ├── process-occasions.js          # Celebration cover photos
+│   └── process-dec-2026-update.js    # December 2026 update + recovered WordPress photos
+│
+├── temp/                             # (gitignored) raw client photos, videos & notes
 │
 ├── src/
 │   ├── app/                          # Next.js App Router — 40 static routes
@@ -108,15 +125,15 @@ d:\Aswin\Projects\Metro_Club_Resort\
 │   │   ├── corporate/                # /corporate
 │   │   ├── day-out-packages/         # /day-out-packages
 │   │   ├── celebrations/             # /celebrations & /celebrations/[slug] (16 pre-rendered)
-│   │   ├── gallery/                  # /gallery — 16 high-res categorized scenes
-│   │   ├── testimonials/             # /testimonials
+│   │   ├── gallery/                  # /gallery — 32 categorized photos
+│   │   ├── testimonials/             # /testimonials — reviews + video reviews
 │   │   ├── weather/                  # /weather
 │   │   ├── nearby-attractions/       # /nearby-attractions
 │   │   ├── faqs/                     # /faqs
 │   │   └── contact/                  # /contact — enquiry form + map
 │   │
 │   ├── components/                   # Reusable UI, Layout, and SEO components
-│   ├── data/                         # Content layer (rooms, packages, amenities, gallery)
+│   ├── data/                         # Content layer (rooms, packages, amenities, gallery, testimonials)
 │   └── lib/                          # Utilities (WhatsApp URL builder)
 ```
 
@@ -215,26 +232,29 @@ interface Room {
 | Deluxe Room with Balcony | 450 sq.ft. | 2 Adults | ₹5,499 |
 | Master Room with Pool View | 600 sq.ft. | 4 Adults | ₹6,999 |
 
+> Prices have been in the code since the first build and have **not yet been confirmed by the client** (December 2026). The Master Room main photo is the client's single WhatsApp room photo (1600px); higher-quality photos are still awaited.
+
 ---
 
 ### `src/data/amenities.ts`
 
-Exports all 10 official resort amenities with category tags and icons.
+Exports `amenitiesData` — 11 amenities, each with a category, tagline, description, local image and an optional `highlight` flag (the home page shows the first 6 highlighted ones).
 
-**Categories:** `sports` (Campfire Gold badge), `water` (Pool Teal badge), `leisure`, `dining`, `events`
+**Categories:** `Recreation`, `Wellness`, `Dining`, `Event & Leisure`
 
-| Amenity | Category |
-|---|---|
-| Swimming Pool | water |
-| Rain Dance Area | water |
-| Multi-Sport Turf Arena | sports |
-| Kids Play Area | leisure |
-| Outdoor Lawn & Garden | leisure |
-| Multi-Cuisine Restaurant | dining |
-| Air-Conditioned Banquet Hall | events |
-| High-Speed WiFi | leisure |
-| Free Parking | leisure |
-| 24/7 Concierge Service | leisure |
+| Amenity | Category | Image |
+|---|---|---|
+| Camp Fire | Recreation | `amenities/campfire.webp` |
+| Swimming Pool | Wellness | `resort/hero-pool-party.webp` |
+| Sports Turf Arena | Recreation | `amenities/sports-turf.webp` |
+| Rain Dance with Music | Recreation | `amenities/rain-dance.webp` |
+| Indoor Games & Activities | Recreation | `amenities/indoor-games-arena.webp` |
+| Conference & Meeting Hall | Event & Leisure | `amenities/conference-hall.webp` |
+| Lush Outdoor Lawn | Event & Leisure | `amenities/destination-wedding-lawn.webp` |
+| Grand Banquet Hall | Event & Leisure | `amenities/banquet-stage-decor.webp` |
+| Multi-Cuisine Restaurant | Dining | `amenities/restaurant-dining.webp` |
+| Horse Cart Ride | Recreation | `amenities/horse-cart-ride.webp` |
+| Kids Play Area | Recreation | `amenities/kids-play-area.webp` |
 
 ---
 
@@ -254,7 +274,7 @@ resortInfo = {
   geo: { latitude: 10.9167, longitude: 77.1500 },
   stats: [ /* 4 key metrics */ ],
   quickFeatures: [ /* 4 highlight banners */ ],
-  officialTestimonial: { /* Dhiwakar Kumar TripAdvisor review */ },
+  officialTestimonial: { /* Dinesh Raja, Google review (featured quote on Home & About) */ },
   faqs: [ /* 5 FAQ entries */ ]
 }
 ```
@@ -263,7 +283,21 @@ resortInfo = {
 
 ### `src/data/gallery.ts`
 
-12 gallery images across 4 categories: **Rooms**, **Pool & Water**, **Activities**, **Dining & Events**.
+32 gallery images across 4 categories: **Rooms**, **Pool & Water**, **Activities**, **Dining & Events**. Items `g-17` to `g-32` are from the December 2026 client update.
+
+---
+
+### `src/data/testimonials.ts`
+
+- `testimonialsData` — the client's 5 Google reviews (Sakthi Muruganantham, Aravindhan P, Dinesh Raja, Mohammed Riyaz, Dhiwakar Kumar). Each has the full `text`; a long review can also have a shorter `excerpt`, which the rotating slider shows instead of the full text.
+- `videoTestimonials` — 2 guest video reviews (family and friends group) shown on `/testimonials`.
+
+---
+
+### `src/data/packages.ts`
+
+- `IMAGES` — shared image paths for day-out and corporate packages.
+- `CELEBRATIONS` — 16 celebration formats. Each has a cover image, the shared 5-photo gallery (`/images/celebrations/gallery/`), and an optional `video` (`SiteVideo`: `src`, `poster`, `title`, `orientation`). Sangeet and Birthday have videos.
 
 ---
 
@@ -335,6 +369,22 @@ Used on every major content section. Enforces dual-font typography: Gold tag in 
 
 ---
 
+### `src/components/ui/TestimonialSlider.tsx`
+
+**Type:** Client Component
+
+Rotates through `testimonialsData` every 6.5 seconds (pauses on hover), with dot and arrow controls. All quotes are stacked in one CSS grid cell, so the card always has the height of the longest quote and the page below doesn't jump as slides change. Shows `excerpt` when a review has one.
+
+---
+
+### `src/components/ui/SiteVideoPlayer.tsx`
+
+**Type:** Server Component
+
+Renders a `SiteVideo` as a native `<video controls playsInline preload="none">` with its poster image and caption. Landscape videos use a 16:9 frame. Portrait videos (Sangeet) use a tall 9:16 frame on phones; on tablets and laptops they sit centred inside a 16:9 frame whose sides show a blurred, darkened copy of the poster, so there's no empty space beside the video and it fits the screen.
+
+---
+
 ### `src/components/ui/FloatingWhatsApp.tsx`
 
 **Type:** Client Component
@@ -374,7 +424,7 @@ All pages are **100% statically pre-rendered at build time** (SSG). There is no 
 3. **About Teaser** — Brand story excerpt with 4 stat counters, linking to `/about`
 4. **Featured Rooms** — 4 `RoomCard` components with pricing
 5. **Amenities Highlights** — Selected amenity cards
-6. **TripAdvisor Testimonial** — Dhiwakar Kumar's review in a styled quote block
+6. **Featured Testimonial** — Dinesh Raja's Google review (`resortInfo.officialTestimonial`) in a styled quote block
 7. **Location Block** — Address + directions + resort map context
 
 ---
@@ -420,7 +470,22 @@ All pages are **100% statically pre-rendered at build time** (SSG). There is no 
 ### Amenities Page — `/amenities`
 
 **Route:** `src/app/amenities/page.tsx`  
-**Sections:** Hero header + all 10 `AmenityCard` components in responsive grid + day outing WhatsApp CTA
+**Sections:** Hero header + all 11 amenity cards in responsive grid + day outing WhatsApp CTA
+
+---
+
+### Celebration Detail — `/celebrations/[slug]`
+
+**Route:** `src/app/celebrations/[slug]/page.tsx`  
+**Type:** SSG with `generateStaticParams()` (16 slugs)  
+**Sections:** Hero banner → *What's included* → *Watch the celebration* (only when the celebration has a `video`: Sangeet and Birthday) → *A look around* (5-photo gallery) → enquiry form
+
+---
+
+### Testimonials — `/testimonials`
+
+**Route:** `src/app/testimonials/page.tsx`  
+**Sections:** Hero banner → *Guest Highlights* (`TestimonialSlider`) → *Video Reviews — Hear it from our guests* (2 videos side by side) → *In their words* (all review cards with full text)
 
 ---
 
@@ -571,17 +636,10 @@ All images use Next.js `<Image />` component with:
 ### `next.config.ts`
 
 ```typescript
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "metroclubresort.in", pathname: "/**" },
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
-  },
-};
+const nextConfig: NextConfig = {};
 ```
 
-Allows Next.js Image Optimization for remote images from the WordPress site and Unsplash (future).
+Intentionally empty. There are **no `images.remotePatterns`**, so `<Image />` only accepts local paths like `/images/...`. If someone uses a full `https://` image URL, the build fails instead of the live site silently showing a blank image. To add a new photo, convert it into `public/images/` — don't add a remote host.
 
 ### `tsconfig.json`
 
@@ -591,7 +649,7 @@ Allows Next.js Image Optimization for remote images from the WordPress site and 
 
 ### `.gitignore`
 
-Standard Next.js gitignore — excludes `.next/`, `node_modules/`, `.env*`, `*.log`.
+Standard Next.js gitignore — excludes `.next/`, `node_modules/`, `.env*`, `*.log` — plus project folders `temp/` (raw client media), `scripts/` (processing scripts), `.agents/` and `CLAUDE.md`.
 
 ---
 
@@ -685,7 +743,7 @@ After first deploy:
 Click **"Deploy"**. Vercel will:
 1. Pull code from GitHub
 2. Run `npm install`
-3. Run `npm run build` (pre-render all 15 pages)
+3. Run `npm run build` (pre-render all 42 pages)
 4. Deploy globally to Vercel's Edge Network (CDN)
 
 Every time you push new code to GitHub's `main` branch, Vercel **automatically re-deploys** within 1-2 minutes.
@@ -706,10 +764,10 @@ Add them in **Vercel → Project → Settings → Environment Variables**.
 
 ## 15. Future Roadmap & Planned Improvements
 
-### Phase 2 — Image Asset Migration
-- Move all images from WordPress CDN to Vercel Blob Storage or Cloudinary
+### Phase 2 — Image Asset Migration ✅ Done (December 2026)
+- ~~Move all images off the WordPress site~~ — all images are now local in `public/images/`
 - Add `alt` text audit for all images (accessibility compliance)
-- Implement AVIF/WebP format optimization
+- Implement AVIF format optimization
 
 ### Phase 3 — Enhanced Booking Flow
 - WhatsApp Business API integration for automated booking confirmation
@@ -773,4 +831,33 @@ Total: 42 pages | 0 errors | 0 TypeScript warnings
 
 ---
 
-*Documentation written August 2026 | Metro Club Resort Next.js Redesign Project*
+## 16. Change Log
+
+### December 2026 — Image recovery & client content update
+
+**Fixed: blank images in production.** About 12 images were still hotlinked from the old WordPress site and returned 403 once the domain pointed to Vercel. They were replaced with local files:
+- The original WordPress photos (hero, aerial pool, pool & building, campfire, rain dance, celebration gallery) were recovered from the Next.js dev image cache and saved as WebP.
+- `images.remotePatterns` was removed from `next.config.ts`.
+- A 1200x630 Open Graph image (`/images/og/og-default.jpg`) replaced the dead WordPress share image.
+
+**Client update** (`temp/website update-20261202T075633Z-1-001`):
+- New amenity photos: turf, rain dance, horse cart, kids play area, restaurant, banquet hall.
+- Gallery grew from 16 to 32 photos.
+- Corporate day out photo: company name, date and banner text removed (`packages/corporate-team-day-out.webp`).
+- Testimonials replaced with the client's 5 Google reviews; featured quote now Dinesh Raja.
+- Videos: two guest video reviews on `/testimonials`; Sangeet and Birthday videos on their celebration pages.
+- Master Room with Pool View now uses the client's new room photo.
+- Testimonial slider no longer makes the page jump (stacked slides + excerpt for long reviews).
+- Sangeet's portrait video now sits on a blurred background in a wide frame on laptops instead of a tall column with empty space on both sides.
+
+**Open items awaiting the client:**
+- Higher-quality Master Room photos.
+- "Add Standard Room / remove spa / change Booking.com link to MakeMyTrip": the site already has the Standard Room, has no spa and no Booking.com link — probably written against the old WordPress site or the Google Business profile. The FAQ text still mentions Booking.com and MakeMyTrip listings.
+- Google Ads conversion tracking: needs the `AW-` conversion ID and label.
+- Confirm room prices (Standard ₹2,499, Deluxe ₹4,499, Deluxe Balcony ₹5,499, Master ₹6,999).
+
+**Known minor issues:** the Rain Dance amenity uses the same photo as the Sangeet card; the Horse Cart card crops most of the horse; the home About card cuts the featured quote mid-word.
+
+---
+
+*Documentation written August 2026, updated December 2026 | Metro Club Resort Next.js Redesign Project*
