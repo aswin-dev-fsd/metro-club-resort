@@ -3,7 +3,8 @@ import { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
-import { testimonialsData } from "@/data/testimonials";
+import { SiteVideoPlayer } from "@/components/ui/SiteVideoPlayer";
+import { testimonialsData, videoTestimonials } from "@/data/testimonials";
 
 export const metadata: Metadata = {
   title: "Guest Reviews | Metro Club Resort Near Coimbatore",
@@ -11,8 +12,7 @@ export const metadata: Metadata = {
     "Read verified Google guest reviews from families, couples, and corporate teams who stayed and celebrated at Metro Club Resort, Sultanpet, Coimbatore.",
 };
 
-// We will use the about1 image link for hero
-const HERO_IMAGE = "https://metroclubresort.in/wp-content/uploads/2025/05/about-1.png";
+const HERO_IMAGE = "/images/gallery/pool-group-fun.webp";
 
 export default function TestimonialsPage() {
   return (
@@ -28,7 +28,15 @@ export default function TestimonialsPage() {
         <TestimonialSlider />
       </Section>
 
-      <Section tone="muted" eyebrow="All Reviews" title="In their words">
+      <Section tone="muted" eyebrow="Video Reviews" title="Hear it from our guests">
+        <div className="grid gap-8 md:grid-cols-2">
+          {videoTestimonials.map((v) => (
+            <SiteVideoPlayer key={v.src} video={v} />
+          ))}
+        </div>
+      </Section>
+
+      <Section eyebrow="All Reviews" title="In their words">
         <div className="columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-6 font-sans">
           {testimonialsData.map((t) => (
             <div

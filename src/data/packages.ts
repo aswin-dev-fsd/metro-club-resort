@@ -1,13 +1,13 @@
 export const IMAGES = {
-  pool: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/4-1-scaled-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpg",
-  rainDance: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/Rain-Dance-with-Music-rjmizwxy5mqqophahlto01cxjzukbebt0yphv4w03s.jpg",
+  pool: "/images/resort/hero-pool-party.webp",
+  rainDance: "/images/amenities/rain-dance.webp",
   banquet: "/images/amenities/conference-hall.webp",
   lawn: "/images/amenities/destination-wedding-lawn.webp",
   restaurant: "/images/amenities/multi-cuisine-restaurant.webp",
-  turf: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/9-scaled-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpg",
-  campfire: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/1-2-rjmizwxy5mqqophahlto01cxjzukbebt0yphv4w03s.jpg",
-  kids: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-11-18-at-2.28.52-PM-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpeg",
-  corporateDayOut: "/images/packages/corporate-day-out.webp",
+  turf: "/images/amenities/sports-turf.webp",
+  campfire: "/images/amenities/campfire.webp",
+  kids: "/images/amenities/kids-play-area.webp",
+  corporateDayOut: "/images/packages/corporate-team-day-out.webp",
   corporateStay: "/images/packages/corporate-stay.webp",
   friendsDayOut: "/images/packages/friends-day-out.webp",
   collegeDayOut: "/images/packages/college-day-out.webp",
@@ -117,11 +117,41 @@ export type Celebration = {
   highlights: string[];
   image: string;
   gallery: string[];
+  video?: SiteVideo;
 };
 
-const g = (i: string) => `https://metroclubresort.in/wp-content/uploads/2025/05/${i}`;
+export type SiteVideo = {
+  src: string;
+  poster: string;
+  title: string;
+  orientation: "landscape" | "portrait";
+};
 
-const CELEBRATION_GALLERY = [g("3.jpg"), g("10.jpg"), g("2.jpg"), g("29.jpg"), g("23.jpg")];
+// Compressed client videos (December 2026), served from public/videos.
+const CELEBRATION_VIDEOS: Record<string, SiteVideo> = {
+  sangeet: {
+    src: "/videos/sangeet-celebration.mp4",
+    poster: "/videos/sangeet-celebration-poster.jpg",
+    title: "Sangeet night at Metro Club Resort",
+    orientation: "portrait",
+  },
+  birthday: {
+    src: "/videos/birthday-celebration.mp4",
+    poster: "/videos/birthday-celebration-poster.jpg",
+    title: "Birthday celebration at Metro Club Resort",
+    orientation: "landscape",
+  },
+};
+
+const g = (i: string) => `/images/celebrations/gallery/${i}`;
+
+const CELEBRATION_GALLERY = [
+  g("restaurant-interior.webp"),
+  g("pooja-setup.webp"),
+  g("resort-aerial.webp"),
+  g("indoor-chess.webp"),
+  g("lion-fountain.webp"),
+];
 
 function createCelebration(
   slug: string,
@@ -131,7 +161,16 @@ function createCelebration(
   highlights: string[],
   image: string
 ): Celebration {
-  return { slug, name, tagline, description, highlights, image, gallery: CELEBRATION_GALLERY };
+  return {
+    slug,
+    name,
+    tagline,
+    description,
+    highlights,
+    image,
+    gallery: CELEBRATION_GALLERY,
+    video: CELEBRATION_VIDEOS[slug],
+  };
 }
 
 export const CELEBRATIONS: Celebration[] = [

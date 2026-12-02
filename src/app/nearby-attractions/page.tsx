@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Amaravathi Dam, Thirumoorthy Dam, Aaliyar Dam, Top Slip, Sulur Lake, and temples — distances and drive times from Metro Club Resort near Coimbatore.",
 };
 
-const HERO_IMAGE = "https://metroclubresort.in/wp-content/uploads/2025/05/img-1.jpg";
+const HERO_IMAGE = "/images/resort/resort-aerial-pool.webp";
 const MAPS_EMBED = "https://www.google.com/maps?q=Metro+Club+Resort+Sultanpet+Coimbatore&output=embed";
 
 export default function NearbyAttractionsPage() {

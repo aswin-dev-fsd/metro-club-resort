@@ -117,11 +117,11 @@ export const roomsData: Room[] = [
     maxOccupancy: "4 Adults",
     pricePerNight: 6999,
     bedType: "2 King Size Beds / Separate Living Lounge",
-    image: "https://metroclubresort.in/wp-content/uploads/2025/11/4-1-scaled.jpg",
+    image: "/images/resort/hero-pool-party.webp",
     gallery: [
-      "https://metroclubresort.in/wp-content/uploads/2025/11/4-1-scaled.jpg",
-      "https://metroclubresort.in/wp-content/uploads/2025/05/3-3.jpg",
-      "https://metroclubresort.in/wp-content/uploads/2025/05/img-1.jpg",
+      "/images/resort/hero-pool-party.webp",
+      "/images/resort/resort-pool-building.webp",
+      "/images/resort/resort-aerial-pool.webp",
     ],
     description:
       "Our premier accommodation for families and groups. The Master Room with Pool View features a spacious master bedroom, separate lounge, panoramic pool vistas, and VIP concierge assistance to ensure a memorable stay.",

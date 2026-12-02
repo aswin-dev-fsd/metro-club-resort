@@ -21,7 +21,7 @@ export default function AboutPage() {
       <section className="bg-[#112d22] text-white pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden mb-16 border-b border-[#D48C00]/20">
         <div className="absolute inset-0 z-0 opacity-20">
           <Image
-            src="https://metroclubresort.in/wp-content/uploads/2025/05/img-1.jpg"
+            src="/images/resort/resort-aerial-pool.webp"
             alt="Resort Landscape"
             fill
             className="object-cover"
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
             <Image
-              src="https://metroclubresort.in/wp-content/uploads/2025/05/3-3.jpg"
+              src="/images/resort/resort-pool-building.webp"
               alt="Metro Club Resort Pool and Lawn View"
               fill
               className="object-cover"

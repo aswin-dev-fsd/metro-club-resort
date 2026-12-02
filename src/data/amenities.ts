@@ -16,7 +16,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "Gather around glowing embers under the starry night",
     description:
       "Gather around a glowing fire under the stars and create unforgettable memories. Whether it’s storytelling, music, or simply enjoying the warmth with your group, our campfire setup offers the perfect ambiance for families, couples, and friends to unwind and connect in a serene outdoor setting.",
-    image: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/1-2-rjmizwxy5mqqophahlto01cxjzukbebt0yphv4w03s.jpg",
+    image: "/images/amenities/campfire.webp",
     highlight: true,
   },
   {
@@ -26,7 +26,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "Serene waters designed for family splashes & quiet laps",
     description:
       "Dive into our serene swimming pool designed for all our guests—from playful family splashes to peaceful swims for couples and solo travelers seeking calm and relaxation under the Coimbatore sun.",
-    image: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/4-1-scaled-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpg",
+    image: "/images/resort/hero-pool-party.webp",
     highlight: true,
   },
   {
@@ -36,7 +36,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "All-weather turf for cricket, football & casual matches",
     description:
       "Our well-maintained turf is perfect for sports lovers of all ages—ideal for friendly cricket and football matches, casual play, or fitness activities in a vibrant, open-air environment.",
-    image: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/9-scaled-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpg",
+    image: "/images/amenities/sports-turf.webp",
     highlight: true,
   },
   {
@@ -46,7 +46,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "Splash, dance, and groove under refreshing water showers",
     description:
       "Splash, dance, and let loose under a refreshing shower of water paired with lively beats—an exhilarating experience perfect for families, friends, and celebration groups.",
-    image: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/Rain-Dance-with-Music-rjmizwxy5mqqophahlto01cxjzukbebt0yphv4w03s.jpg",
+    image: "/images/amenities/rain-dance.webp",
     highlight: true,
   },
   {
@@ -85,7 +85,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "Spacious venue for weddings, reunions & corporate events",
     description:
       "Host unforgettable celebrations in our elegant banquet hall—perfect for weddings, birthdays, family reunions, or corporate events with spacious seating, stage lighting, and refined ambiance.",
-    image: "/images/packages/grand-reception-lawn.webp",
+    image: "/images/amenities/banquet-stage-decor.webp",
     highlight: true,
   },
   {
@@ -95,7 +95,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "Delightful regional & multi-cuisine culinary journeys",
     description:
       "Savor a delightful culinary journey at our multi-cuisine restaurant—perfect for food lovers craving authentic South Indian flavors, rich tandoori dishes, and fresh chef-crafted meals.",
-    image: "/images/amenities/multi-cuisine-restaurant.webp",
+    image: "/images/amenities/restaurant-dining.webp",
     highlight: true,
   },
   {
@@ -105,7 +105,7 @@ export const amenitiesData: Amenity[] = [
     tagline: "Scenic traditional rides around the lush grounds",
     description:
       "Hop on for a breezy horse-cart ride and enjoy the charm of slow, scenic travel across the resort’s picturesque countryside campus.",
-    image: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-11-18-at-2.29.01-PM-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpeg",
+    image: "/images/amenities/horse-cart-ride.webp",
   },
   {
     id: "kids-play-area",
@@ -114,6 +114,6 @@ export const amenitiesData: Amenity[] = [
     tagline: "Safe, cheerful outdoor play equipment for little ones",
     description:
       "Where little ones laugh, explore, and play all day with swings, slides, and secure soft play installations while parents relax nearby.",
-    image: "https://metroclubresort.in/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2025-11-18-at-2.28.52-PM-rjmizxvscgs10bfxc48akj4e5dpxj3fjd3czceulxk.jpeg",
+    image: "/images/amenities/kids-play-area.webp",
   },
 ];

@@ -31,8 +31,8 @@ export const resortInfo = {
 
   officialTestimonial: {
     quote:
-      "I had a very good time and experience at Metro Club Resort. Everything was really good, and the service was awesome. Especially Suresh who guided us gave a very good behaved and service well. Best place for Happy Weekend.",
-    author: "Dhiwakar Kumar",
+      "The resort is relatively new and well-maintained, with premium-quality furniture and a spacious layout. The staff were very supportive, courteous, and attentive throughout the stay. The food was of good quality and tasted excellent.",
+    author: "Dinesh Raja",
     source: "Verified Google Guest Review",
     rating: 5,
   },

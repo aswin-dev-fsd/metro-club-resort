@@ -12,8 +12,8 @@ export function ResortJsonLd() {
     telephone: resortInfo.phoneDisplay,
     priceRange: "₹₹ - ₹₹₹",
     image: [
-      "https://metroclubresort.in/wp-content/uploads/2025/11/4-1-scaled.jpg",
-      "https://metroclubresort.in/wp-content/uploads/2025/05/img-1.jpg",
+      "https://metroclubresort.in/images/resort/hero-pool-party.webp",
+      "https://metroclubresort.in/images/resort/resort-aerial-pool.webp",
     ],
     address: {
       "@type": "PostalAddress",

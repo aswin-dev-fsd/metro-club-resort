@@ -6,6 +6,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
+import { SiteVideoPlayer } from "@/components/ui/SiteVideoPlayer";
 import { CELEBRATIONS } from "@/data/packages";
 
 type Props = {
@@ -69,7 +70,13 @@ export default async function CelebrationDetailPage({ params }: Props) {
         </ul>
       </Section>
 
-      <Section tone="muted" eyebrow="Gallery" title="A look around">
+      {c.video && (
+        <Section tone="muted" eyebrow="Video" title="Watch the celebration">
+          <SiteVideoPlayer video={c.video} className={c.video.orientation === "landscape" ? "mx-auto max-w-4xl" : ""} />
+        </Section>
+      )}
+
+      <Section tone={c.video ? "default" : "muted"} eyebrow="Gallery" title="A look around">
         <div className="grid gap-6 sm:grid-cols-3">
           {c.gallery.map((src, index) => (
             <div

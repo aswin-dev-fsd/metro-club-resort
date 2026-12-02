@@ -42,7 +42,7 @@ export const metadata: Metadata = {
       "Tranquil luxury resort in Sultanpet, Coimbatore with premium rooms, turf arena, swimming pool, and campfire evenings. Book direct on WhatsApp.",
     images: [
       {
-        url: "https://metroclubresort.in/wp-content/uploads/2025/11/4-1-scaled.jpg",
+        url: "/images/og/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Club Resort Coimbatore",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     title: "Metro Club Resort | Coimbatore",
     description:
       "A perfect retreat for family and friends in Sultanpet, Coimbatore. Luxury rooms, swimming pool, and sports turf.",
-    images: ["https://metroclubresort.in/wp-content/uploads/2025/11/4-1-scaled.jpg"],
+    images: ["/images/og/og-default.jpg"],
   },
   icons: {
     icon: [

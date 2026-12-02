@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Live weather and hourly forecast for Metro Club Resort in Sulur, Coimbatore — temperature, humidity, wind, sunrise, and sunset before you plan your visit.",
 };
 
-const HERO_IMAGE = "https://metroclubresort.in/wp-content/uploads/2025/05/about-2.jpg";
+const HERO_IMAGE = "/images/resort/resort-pool-building.webp";
 
 export default function WeatherPage() {
   return (

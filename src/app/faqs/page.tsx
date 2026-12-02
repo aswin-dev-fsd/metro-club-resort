@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Answers about rooms, check-in times, payment, parking, corporate day outs, banquet bookings, and celebrations at Metro Club Resort near Coimbatore.",
 };
 
-const HERO_IMAGE = "https://metroclubresort.in/wp-content/uploads/2025/05/about-3.jpg";
+const HERO_IMAGE = "/images/resort/resort-aerial-pool.webp";
 
 export default function FaqsPage() {
   const schema = faqSchema();

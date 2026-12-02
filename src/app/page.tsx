@@ -36,7 +36,7 @@ export default function HomePage() {
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://metroclubresort.in/wp-content/uploads/2025/11/4-1-scaled.jpg"
+            src="/images/resort/hero-pool-party.webp"
             alt="Metro Club Resort Coimbatore"
             fill
             priority
@@ -141,7 +141,7 @@ export default function HomePage() {
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                 <Image
-                  src="https://metroclubresort.in/wp-content/uploads/2025/05/img-1.jpg"
+                  src="/images/resort/resort-aerial-pool.webp"
                   alt="Metro Club Resort Landscape"
                   fill
                   className="object-cover"
@@ -359,7 +359,7 @@ export default function HomePage() {
 
             <div className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-lg border-2 border-white">
               <Image
-                src="https://metroclubresort.in/wp-content/uploads/2025/05/3-3.jpg"
+                src="/images/resort/resort-pool-building.webp"
                 alt="Metro Club Resort Pool and Green Campus"
                 fill
                 className="object-cover"
