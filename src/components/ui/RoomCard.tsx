@@ -88,7 +88,7 @@ export function RoomCard({ room }: RoomCardProps) {
             href={createWhatsAppUrl(room.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center space-x-1.5 text-xs font-sans font-bold uppercase tracking-[0.08em] bg-[#D48C00] hover:bg-[#b87900] text-[#1B4332] py-2.5 px-3 rounded-lg shadow-sm hover:shadow transition-all text-center"
+            className="inline-flex items-center justify-center space-x-1.5 text-xs font-sans font-bold uppercase tracking-[0.08em] bg-[#1B4332] hover:bg-[#112d22] text-white py-2.5 px-3 rounded-lg shadow-sm hover:shadow transition-all text-center"
           >
             <WhatsAppIcon className="w-3.5 h-3.5 fill-current" />
             <span>Book Now</span>
