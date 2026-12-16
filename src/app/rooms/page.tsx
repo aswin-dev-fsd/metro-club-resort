@@ -26,7 +26,7 @@ export default function RoomsPage() {
             Luxury Rooms & Countryside Suites
           </h1>
           <p className="text-base md:text-lg text-neutral-200 max-w-2xl mx-auto leading-relaxed">
-            Thoughtfully designed sanctuaries featuring plush bedding, garden or pool vistas, and transparent brand pricing starting at ₹2,499 / night.
+            Thoughtfully designed sanctuaries featuring plush bedding, garden or pool vistas, and transparent brand pricing starting at ₹3,999 / night.
           </p>
         </div>
       </section>

@@ -227,12 +227,12 @@ interface Room {
 
 | Room | Size | Max Guests | Price/Night |
 |---|---|---|---|
-| Standard Room | 200 sq.ft. | 2 Adults | ₹2,499 |
-| Deluxe Room | 350 sq.ft. | 2 Adults | ₹4,499 |
-| Deluxe Room with Balcony | 450 sq.ft. | 2 Adults | ₹5,499 |
-| Master Room with Pool View | 600 sq.ft. | 4 Adults | ₹6,999 |
+| Standard Room | 200 sq.ft. | 2 Adults | ₹3,999 |
+| Deluxe Room | 350 sq.ft. | 2 Adults | ₹4,999 |
+| Deluxe Room with Balcony | 450 sq.ft. | 2 Adults | ₹6,499 |
+| Master Room with Pool View | 600 sq.ft. | 4 Adults | ₹7,999 |
 
-> Prices have been in the code since the first build and have **not yet been confirmed by the client** (December 2026). The Master Room main photo is the client's single WhatsApp room photo (1600px); higher-quality photos are still awaited.
+> Prices updated on 16 December 2026 from the client's price list. The Master Room main photo is the client's single WhatsApp room photo (1600px); higher-quality photos are still awaited.
 
 ---
 
@@ -854,7 +854,6 @@ Total: 42 pages | 0 errors | 0 TypeScript warnings
 - Higher-quality Master Room photos.
 - "Add Standard Room / remove spa / change Booking.com link to MakeMyTrip": the site already has the Standard Room, has no spa and no Booking.com link — probably written against the old WordPress site or the Google Business profile. The FAQ text still mentions Booking.com and MakeMyTrip listings.
 - Google Ads conversion tracking: needs the `AW-` conversion ID and label.
-- Confirm room prices (Standard ₹2,499, Deluxe ₹4,499, Deluxe Balcony ₹5,499, Master ₹6,999).
 
 **Known minor issues:** the Rain Dance amenity uses the same photo as the Sangeet card; the Horse Cart card crops most of the horse; the home About card cuts the featured quote mid-word.
 

@@ -22,7 +22,7 @@ export const roomsData: Room[] = [
     tagline: "Cozy & serene comfort for couples or solo travelers",
     size: "200 sq.ft.",
     maxOccupancy: "2 Adults",
-    pricePerNight: 2499,
+    pricePerNight: 3999,
     bedType: "Queen Size Bed",
     image: "/images/rooms/standard/standard-room-primary.webp",
     gallery: [
@@ -43,7 +43,7 @@ export const roomsData: Room[] = [
       "Free Parking",
     ],
     whatsappMessage:
-      "Hello Metro Club Resort! I am interested in booking the Standard Room (₹2,499/night, 2 Adults). Please share availability and check-in details.",
+      "Hello Metro Club Resort! I am interested in booking the Standard Room (₹3,999/night, 2 Adults). Please share availability and check-in details.",
   },
   {
     id: "deluxe-room",
@@ -52,7 +52,7 @@ export const roomsData: Room[] = [
     tagline: "Spacious luxury with premium countryside views",
     size: "350 sq.ft.",
     maxOccupancy: "2 Adults",
-    pricePerNight: 4499,
+    pricePerNight: 4999,
     bedType: "King Size Bed",
     image: "/images/rooms/deluxe/deluxe-room-living-space.webp",
     gallery: [
@@ -75,7 +75,7 @@ export const roomsData: Room[] = [
       "24/7 Room Service",
     ],
     whatsappMessage:
-      "Hello Metro Club Resort! I am interested in booking the Deluxe Room (₹4,499/night, 2 Adults). Please share availability and packages.",
+      "Hello Metro Club Resort! I am interested in booking the Deluxe Room (₹4,999/night, 2 Adults). Please share availability and packages.",
   },
   {
     id: "deluxe-room-balcony",
@@ -84,7 +84,7 @@ export const roomsData: Room[] = [
     tagline: "Private outdoor balcony overlooking green lawns",
     size: "450 sq.ft.",
     maxOccupancy: "2 Adults",
-    pricePerNight: 5499,
+    pricePerNight: 6499,
     bedType: "King Size Bed + Balcony Lounge",
     image: "/images/rooms/deluxe-balcony/deluxe-balcony-primary.webp",
     gallery: [
@@ -106,7 +106,7 @@ export const roomsData: Room[] = [
       "Rain Shower Experience",
     ],
     whatsappMessage:
-      "Hello Metro Club Resort! I would like to book the Deluxe Room with Balcony (₹5,499/night). Please let me know the available dates.",
+      "Hello Metro Club Resort! I would like to book the Deluxe Room with Balcony (₹6,499/night). Please let me know the available dates.",
   },
   {
     id: "master-room-pool-view",
@@ -115,7 +115,7 @@ export const roomsData: Room[] = [
     tagline: "The ultimate luxury master room with direct pool vista",
     size: "600 sq.ft.",
     maxOccupancy: "4 Adults",
-    pricePerNight: 6999,
+    pricePerNight: 7999,
     bedType: "2 King Size Beds / Separate Living Lounge",
     image: "/images/rooms/master/master-room-primary.webp",
     gallery: [
@@ -135,6 +135,6 @@ export const roomsData: Room[] = [
       "Premium Ensuite Bathroom with Bathtub",
     ],
     whatsappMessage:
-      "Hello Metro Club Resort! I am looking to book the Master Room with Pool View (₹6,999/night, up to 4 Adults). Please share availability and booking details.",
+      "Hello Metro Club Resort! I am looking to book the Master Room with Pool View (₹7,999/night, up to 4 Adults). Please share availability and booking details.",
   },
 ];
